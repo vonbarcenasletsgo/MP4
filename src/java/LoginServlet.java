@@ -62,6 +62,9 @@ public class LoginServlet extends HttpServlet {
         //get user input
         String inputUsername = request.getParameter("userName");
         String inputPassword = request.getParameter("password");
+        
+        String userType = request.getParameter("role");
+   
 
         //validation of user input
         if (inputUsername.isEmpty() && inputPassword.isEmpty()) {
@@ -97,7 +100,8 @@ public class LoginServlet extends HttpServlet {
         }
 
         //if success
-        request.getRequestDispatcher("success.jsp").forward(request, response);
+        
+        request.getRequestDispatcher("/"+ userType + ".jsp").forward(request, response);
     }
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">

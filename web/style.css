@@ -16,11 +16,15 @@ and open the template in the editor.
     padding: 30px;
     background: white;
     border: 1px solid #e5e7eb;
-    /*border-top: 6px solid #3b82f6;*/
+    border-top: 6px solid #3b82f6;
     border-radius: 12px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
     width: 100%;
     max-width: 360px;
+}
+
+#homeBtn{
+
 }
 
 #backgroundBox label{
@@ -30,14 +34,17 @@ and open the template in the editor.
     text-align: left;
 }
 
-#backgroundBox input[type="text"], #backgroundBox input[type="password"]{
+#backgroundBox input[type="text"], #backgroundBox input[type="password"], #backgroundBox select{
     width: 100%;
     box-sizing: border-box;
-    padding: 10px 10px 10px 35px;
+    padding: 10px 10px 10px 15px;
     font-size: 15px;
+    margin-top: 10px;
+    margin-bottom: 10px;
     font-family: sans-serif;
     border: 1px solid #d1d5db;
     border-radius: 6px;
+    background: #eeeeee;
 }
 
 #backgroundBox h2{
@@ -84,12 +91,14 @@ body{
     min-height: 100vh;
     padding-top: 7rem;
     padding-bottom: 8rem;
-    background: #f3f4f6;
     display: flex;
     align-items: center;
     justify-content: center;
     padding-left: 1rem;
     padding-right: 1rem;
+    background: #ffffff;
+    /*from https://cssgradient.io/ */
+    background: white;
 }
 
 #submitbtn{

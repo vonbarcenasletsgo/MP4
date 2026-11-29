@@ -9,9 +9,16 @@
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>Guest Page</title>
+        <title>User Page</title>
     </head>
     <body>
-        <h1>Hello GUEST</h1>
+        <section id="backgroundBox">
+            <h2>Hello user!</h2>
+            
+            <!-- back to home page -->
+
+            <button type="button" id="btn" onclick="window.location.href = 'index.jsp'">HOME</button>
+
+        </section>
     </body>
 </html>

@@ -1,6 +1,6 @@
 <%-- 
-    Document   : index
-    Created on : 10 17, 26, 6:21:26 PM
+    Document   : newindex
+    Created on : 11 28, 26, 10:24:47 PM
     Author     : Vaughn
 --%>
 
@@ -9,28 +9,28 @@
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <link rel="stylesheet" href="style.css">
         <title>Machine Problem 4</title>
+        <link rel="stylesheet" href="style.css">
     </head>
     <body>
-
         <section id="backgroundBox">
             <form action="LoginServlet" method="POST">
-                <h2>Login!</h2>
+                <h2>Login</h2>
                 
-                <div>
-                    <label for="userName">Name:</label>
-                    <input type="text" id="userName" name="userName">
-                </div>
+                <input type="text" id="userName" name="userName" placeholder="Name">
+                
+                </br>
+                
+                <input type="text" id="password" name="password" placeholder="Password">
+                
+                </br>
 
-                <br>
 
-                <div>
-                    <label for="password">Password:</label>
-                    <input type="text" id="password" name="password">
-                </div>
-
-                <br>
+                <select id="role" name="role" required>
+                    <option value="" disabled selected>--Select Role--</option>
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                </select>
 
                 <button type="submit" id="btn">Log-In</button>
             </form>
