@@ -15,6 +15,7 @@ import javax.servlet.RequestDispatcher;
 //import to tell the time
 import java.util.Date;
 import javax.servlet.ServletContext;
+import javax.servlet.http.HttpSession;
 
 /**
  *
@@ -55,17 +56,33 @@ public class LoginServlet extends HttpServlet {
             out.println("</html>");
         }
          */
-        //get init-params
-        String validUserName = getInitParameter("userName");
-        String validPassword = getInitParameter("password");
-
-        //get user input
-        String inputUsername = request.getParameter("userName");
-        String inputPassword = request.getParameter("password");
-        
+        //initialize
+        String validUserName="";
+        String validPassword="";
+        String inputUsername = "";
+        String inputPassword = "";
         String userType = request.getParameter("role");
-   
-
+        
+        //get user input
+        inputUsername = request.getParameter("userName");
+        inputPassword = request.getParameter("password");
+        
+        //check if null
+        if (userType == null || inputUsername == null || inputPassword == null) {
+            response.sendRedirect("index.jsp");
+            return;
+        }
+        
+        //check which role
+        if(userType.equals("admin")) {
+                validUserName = getInitParameter("adminUserName");
+                validPassword = getInitParameter("adminPassword");
+        }
+        else if(userType.equals("guest")) {
+                validUserName = getInitParameter("guestUserName");
+                validPassword = getInitParameter("guestPassword");
+        }
+        
         //validation of user input
         if (inputUsername.isEmpty() && inputPassword.isEmpty()) {
             request.setAttribute("errorMessage", "NO USERNAME AND PASSWORD WAS INPUTTED!");
@@ -100,8 +117,11 @@ public class LoginServlet extends HttpServlet {
         }
 
         //if success
-        
-        request.getRequestDispatcher("/"+ userType + ".jsp").forward(request, response);
+        HttpSession session = request.getSession(); 
+        session.setAttribute("username", inputUsername);
+        session.setAttribute("validUserName", validUserName);
+        session.setAttribute("role", userType);
+        response.sendRedirect(userType + ".jsp");
     }
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">

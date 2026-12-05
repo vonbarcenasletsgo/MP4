@@ -15,6 +15,8 @@ import javax.servlet.http.HttpServletResponse;
  *
  * @author Vaughn
  */
+
+//NOT USED RIGHT NOW
 public class UserTypeServlet extends HttpServlet {
 
     /**

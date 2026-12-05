@@ -1,27 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app version="2.5" xmlns="http://java.sun.com/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd">
-    <!-- for log in servlet -->
+    <!-- for login servlet -->
     <servlet>
         <servlet-name>LoginServlet</servlet-name>
         <servlet-class>LoginServlet</servlet-class>
+        <!-- admin credentials -->
         <init-param>
-            <param-name>userName</param-name>
+            <param-name>adminUserName</param-name>
             <param-value>admin</param-value>
         </init-param>
         <init-param>
-            <param-name>password</param-name>
+            <param-name>adminPassword</param-name>
             <param-value>password123</param-value>
         </init-param>
-    </servlet>
-    <servlet>
-        <servlet-name>UserTypeServlet</servlet-name>
-        <servlet-class>UserTypeServlet</servlet-class>
+        <!-- guest credentials -->
+        <init-param>
+            <param-name>guestUserName</param-name>
+            <param-value>guest</param-value>
+        </init-param>
+        <init-param>
+            <param-name>guestPassword</param-name>
+            <param-value>123password</param-value>
+        </init-param>
     </servlet>
     <servlet-mapping>
         <servlet-name>LoginServlet</servlet-name>
         <url-pattern>/LoginServlet</url-pattern>
     </servlet-mapping>
-    <!-- for character counting servlet sir -->
+    
+    <!-- for usertype servlet -->
+    <servlet>
+        <servlet-name>UserTypeServlet</servlet-name>
+        <servlet-class>UserTypeServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>UserTypeServlet</servlet-name>
+        <url-pattern>/UserTypeServlet</url-pattern>
+    </servlet-mapping>
+    
+    <!-- for character counting servlet sir [NOT IN USE RIGHT NOW]-->
     <servlet>
         <servlet-name>CharacterCountingServlet</servlet-name>
         <servlet-class>CharacterCountingServlet</servlet-class>
@@ -48,10 +65,22 @@
         <servlet-name>CharacterCountingServlet</servlet-name>
         <url-pattern>/CharacterCountingServlet</url-pattern>
     </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/LogoutServlet</url-pattern>
+    </servlet-mapping>
+    
+    <!-- for logout servlet -->
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>LogoutServlet</servlet-class>
+    </servlet>
+    
     <!--ServletContext-->
     <listener>
         <listener-class>DateHeaderFooterServletContext</listener-class>
     </listener>
+    
     <!--header footer inclusions-->
     <jsp-config>
         <jsp-property-group>
@@ -60,16 +89,15 @@
             <include-coda>footer.jsp</include-coda>
         </jsp-property-group>
     </jsp-config>
-    <servlet-mapping>
-        <servlet-name>UserTypeServlet</servlet-name>
-        <url-pattern>/UserTypeServlet</url-pattern>
-    </servlet-mapping>
+    
     <session-config>
         <session-timeout>
             30
         </session-timeout>
     </session-config>
+    
     <welcome-file-list>
         <welcome-file>index.jsp</welcome-file>
     </welcome-file-list>
+    
 </web-app>

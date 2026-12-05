@@ -16,6 +16,8 @@ import javax.servlet.RequestDispatcher;
  *
  * @author Vaughn
  */
+
+//NOT IN USE RIGHT NOW
 public class CharacterCountingServlet extends HttpServlet {
 
     /**

@@ -4,6 +4,19 @@
     Author     : Vaughn
 --%>
 
+<%
+    //prevent access thru back-navigation
+    response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+    response.setHeader("Pragma", "no-cache");
+    response.setDateHeader("Expires", 0);
+
+    //verify login credentials
+    if (session.getAttribute("username") == null || !"admin".equals(session.getAttribute("role"))) {
+        response.sendRedirect("index.jsp");
+        return;
+    }
+%>
+
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
@@ -16,8 +29,7 @@
             <h2>Hello admin!</h2>
             
             <!-- back to home page -->
-
-            <button type="button" id="btn" onclick="window.location.href = 'index.jsp'">HOME</button>
+            <button type="button" id="btn" onclick="window.location.href = 'LogoutServlet'">SIGN OUT</button>
         </section>
         
     </body>

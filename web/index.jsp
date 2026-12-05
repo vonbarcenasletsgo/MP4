@@ -28,7 +28,7 @@
 
                 <select id="role" name="role" required>
                     <option value="" disabled selected>--Select Role--</option>
-                    <option value="user">User</option>
+                    <option value="guest">Guest</option>
                     <option value="admin">Admin</option>
                 </select>
 
