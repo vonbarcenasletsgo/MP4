@@ -14,10 +14,10 @@
     </head>
     <body>
         <div id="backgroundBox">
-            <h2>An error has occurred!</h2>
+            <h2><span style="color: red">ERROR!</span></h2>
             <h3>${errorMessage}</h3>
             <form action="index.jsp">
-                <button type="submit">Try Again</button>
+                <button id="btn" type="submit">Return to Homepage</button>
             </form>
         </div>
     </body>

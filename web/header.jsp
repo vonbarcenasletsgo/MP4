@@ -12,6 +12,11 @@
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
-        <p id="header">APPLICATIONS DEVELOPMENT AND EMERGING TECHNOLOGIES 1 (WEB-FRONT-END) / 2CSA / BARCENAS - IWAMOTO</p>
+        <header id="header">
+            <span class="header-title">APPLICATIONS DEVELOPMENT AND EMERGING TECHNOLOGIES 1 (WEB-FRONT-END)</span>
+            <br>
+            <span class="header-sub">2CSA / BARCENAS - IWAMOTO</span>
+        </header>
+        
     </body>
 </html>

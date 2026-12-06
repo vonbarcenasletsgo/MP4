@@ -85,33 +85,33 @@ public class LoginServlet extends HttpServlet {
         
         //validation of user input
         if (inputUsername.isEmpty() && inputPassword.isEmpty()) {
-            request.setAttribute("errorMessage", "NO USERNAME AND PASSWORD WAS INPUTTED!");
+            request.setAttribute("errorMessage", "NO USERNAME AND PASSWORD WAS INPUTTED");
             request.getRequestDispatcher("error.jsp").forward(request, response);
             return;
         } else if (inputUsername.isEmpty()) {
-            request.setAttribute("errorMessage", "NO USERNAME WAS INPUTTED!");
+            request.setAttribute("errorMessage", "NO USERNAME WAS INPUTTED");
             request.getRequestDispatcher("error.jsp").forward(request, response);
             return;
         } else if (inputPassword.isEmpty()) {
-            request.setAttribute("errorMessage", "NO PASSWORD WAS INPUTTED!");
+            request.setAttribute("errorMessage", "NO PASSWORD WAS INPUTTED");
             request.getRequestDispatcher("error.jsp").forward(request, response);
             return;
         }
 
         if (!inputUsername.equals(validUserName) && !inputPassword.equals(validPassword)) {
-            request.setAttribute("errorMessage", "INVALID USERNAME AND PASSWORD!");
+            request.setAttribute("errorMessage", "INVALID USERNAME AND PASSWORD");
             request.getRequestDispatcher("error.jsp").forward(request, response);
             return;
         }
         
         if (!inputUsername.equals(validUserName)) {
-            request.setAttribute("errorMessage", "INVALID USERNAME!");
+            request.setAttribute("errorMessage", "INVALID USERNAME");
             request.getRequestDispatcher("error.jsp").forward(request, response);
             return;
         }
 
         if (!inputPassword.equals(validPassword)) {
-            request.setAttribute("errorMessage", "INVALID PASSWORD!");
+            request.setAttribute("errorMessage", "INVALID PASSWORD");
             request.getRequestDispatcher("error.jsp").forward(request, response);
             return;
         }
@@ -121,6 +121,15 @@ public class LoginServlet extends HttpServlet {
         session.setAttribute("username", inputUsername);
         session.setAttribute("validUserName", validUserName);
         session.setAttribute("role", userType);
+        
+        //visit counter increment code
+        Integer visitCounter = (Integer) context.getAttribute("visitCounter");
+        if (visitCounter == null) {
+            visitCounter = 0;
+        }
+        visitCounter = visitCounter + 1;
+        context.setAttribute("visitCounter", visitCounter);
+        
         response.sendRedirect(userType + ".jsp");
     }
 
