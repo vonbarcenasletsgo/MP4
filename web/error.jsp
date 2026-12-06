@@ -15,7 +15,28 @@
     <body>
         <div id="backgroundBox">
             <h2><span style="color: red">ERROR!</span></h2>
-            <h3>${errorMessage}</h3>
+            <%
+                String loginError = (String) request.getAttribute("errorMessage");
+                Object statusCode = request.getAttribute("javax.servlet.error.status_code");
+
+                if (loginError != null && !loginError.isEmpty()) {
+            %>
+                    <h3><%= loginError %></h3>
+            <%
+                } else if (statusCode != null && statusCode.toString().equals("404")) {
+            %>
+                    <h3>404 - Page Not Found</h3>
+            <%
+                } else if (statusCode != null) {
+            %>
+                    <h3>Error <%= statusCode %></h3>
+            <%
+                } else {
+            %>
+                    <h3>An unexpected error occurred.</h3>
+            <%
+                }
+            %>
             <form action="index.jsp">
                 <button id="btn" type="submit">Return to Homepage</button>
             </form>

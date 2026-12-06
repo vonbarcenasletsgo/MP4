@@ -44,46 +44,17 @@
         <servlet-name>UserTypeServlet</servlet-name>
         <url-pattern>/UserTypeServlet</url-pattern>
     </servlet-mapping>
-    
-    <!-- 
-    for character counting servlet sir [NOT IN USE RIGHT NOW]
-    <servlet>
-        <servlet-name>CharacterCountingServlet</servlet-name>
-        <servlet-class>CharacterCountingServlet</servlet-class>
-        <init-param>
-            <param-name>digits</param-name>
-            <param-value>0123456789</param-value>
-        </init-param>
-        <init-param>
-            <param-name>vowels</param-name>
-            <param-value>aeiouAEIOU</param-value>
-        </init-param>
-        <init-param>
-            <param-name>consonants</param-name>
-            <param-value>bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ</param-value>
-        </init-param>
         
-        <init-param>
-            <param-name>symbols</param-name>
-            <param-value>!@#$%^&*?</param-value>
-        </init-param>       
-    </servlet>
-    <servlet-mapping>
-        <servlet-name>CharacterCountingServlet</servlet-name>
-        <url-pattern>/CharacterCountingServlet</url-pattern>
-    </servlet-mapping>
-    -->
-        
-    <servlet-mapping>
-        <servlet-name>LogoutServlet</servlet-name>
-        <url-pattern>/LogoutServlet</url-pattern>
-    </servlet-mapping>
-    
     <!-- for logout servlet -->
     <servlet>
         <servlet-name>LogoutServlet</servlet-name>
         <servlet-class>LogoutServlet</servlet-class>
     </servlet>
+    
+     <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/LogoutServlet</url-pattern>
+    </servlet-mapping>
     
     <!--ServletContext-->
     <listener>
@@ -107,9 +78,28 @@
             30
         </session-timeout>
     </session-config>
+    
     <welcome-file-list>
         <welcome-file>index.jsp</welcome-file>
     </welcome-file-list>
     
+    <!-- For the custom error pages -->
     
+    <error-page>
+        <error-code>400</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>403</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>404</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+        
 </web-app>
