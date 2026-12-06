@@ -6,20 +6,20 @@
         <servlet-class>LoginServlet</servlet-class>
         <!-- admin credentials -->
         <init-param>
-            <param-name>adminUserName</param-name>
-            <param-value>admin</param-value>
+            <param-name>staffUserName</param-name>
+            <param-value>staff</param-value>
         </init-param>
         <init-param>
-            <param-name>adminPassword</param-name>
+            <param-name>staffPassword</param-name>
             <param-value>password123</param-value>
         </init-param>
         <!-- guest credentials -->
         <init-param>
-            <param-name>guestUserName</param-name>
-            <param-value>guest</param-value>
+            <param-name>customerUserName</param-name>
+            <param-value>customer</param-value>
         </init-param>
         <init-param>
-            <param-name>guestPassword</param-name>
+            <param-name>customerPassword</param-name>
             <param-value>123password</param-value>
         </init-param>
     </servlet>

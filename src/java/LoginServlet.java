@@ -74,13 +74,13 @@ public class LoginServlet extends HttpServlet {
         }
         
         //check which role
-        if(userType.equals("admin")) {
-                validUserName = getInitParameter("adminUserName");
-                validPassword = getInitParameter("adminPassword");
+        if(userType.equals("staff")) {
+                validUserName = getInitParameter("staffUserName");
+                validPassword = getInitParameter("staffPassword");
         }
-        else if(userType.equals("guest")) {
-                validUserName = getInitParameter("guestUserName");
-                validPassword = getInitParameter("guestPassword");
+        else if(userType.equals("customer")) {
+                validUserName = getInitParameter("customerUserName");
+                validPassword = getInitParameter("customerPassword");
         }
         
         //validation of user input

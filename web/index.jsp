@@ -28,8 +28,8 @@
 
                 <select id="role" name="role" required>
                     <option value="" disabled selected>--Select Role--</option>
-                    <option value="guest">Guest</option>
-                    <option value="admin">Admin</option>
+                    <option value="customer">Customer</option>
+                    <option value="staff">Staff</option>
                 </select>
 
                 <button type="submit" id="btn">Log-In</button>

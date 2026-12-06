@@ -1,6 +1,6 @@
 <%-- 
-    Document   : guest
-    Created on : 11 28, 26, 10:39:44 PM
+    Document   : admin
+    Created on : 11 28, 26, 10:39:33 PM
     Author     : Vaughn
 --%>
 
@@ -11,9 +11,9 @@
     response.setDateHeader("Expires", 0);
 
     //verify login credentials
-    if (session.getAttribute("username") == null || !"guest".equals(session.getAttribute("role"))) {
+    if (session.getAttribute("username") == null || !"staff".equals(session.getAttribute("role"))) {
         response.sendRedirect("index.jsp");
-        return; 
+        return;
     }
 %>
 
@@ -22,14 +22,15 @@
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>Guest Page</title>
+        <title>Staff Page</title>
     </head>
     <body>
         <section id="backgroundBox">
-            <h2>Hello guest!</h2>
+            <h2>Hello staff!</h2>
             
             <!-- back to home page -->
             <button type="button" id="btn" onclick="window.location.href = 'LogoutServlet'">Sign Out</button>
         </section>
+        
     </body>
 </html>
