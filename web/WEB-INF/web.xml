@@ -23,18 +23,19 @@
             <param-value>123password</param-value>
         </init-param>
     </servlet>
-    
     <!--VisitCounterServlet-->
     <servlet>
         <servlet-name>VisitCounterServlet</servlet-name>
         <servlet-class>VisitCounterServlet</servlet-class>
     </servlet>
-    
+    <servlet>
+        <servlet-name>StoreServlet</servlet-name>
+        <servlet-class>StoreServlet</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>LoginServlet</servlet-name>
         <url-pattern>/LoginServlet</url-pattern>
     </servlet-mapping>
-    
     <!-- for usertype servlet -->
     <servlet>
         <servlet-name>UserTypeServlet</servlet-name>
@@ -44,23 +45,19 @@
         <servlet-name>UserTypeServlet</servlet-name>
         <url-pattern>/UserTypeServlet</url-pattern>
     </servlet-mapping>
-        
     <!-- for logout servlet -->
     <servlet>
         <servlet-name>LogoutServlet</servlet-name>
         <servlet-class>LogoutServlet</servlet-class>
     </servlet>
-    
-     <servlet-mapping>
+    <servlet-mapping>
         <servlet-name>LogoutServlet</servlet-name>
         <url-pattern>/LogoutServlet</url-pattern>
     </servlet-mapping>
-    
     <!--ServletContext-->
     <listener>
         <listener-class>DateHeaderFooterServletContext</listener-class>
     </listener>
-    
     <!--header footer inclusions-->
     <jsp-config>
         <jsp-property-group>
@@ -73,18 +70,19 @@
         <servlet-name>VisitCounterServlet</servlet-name>
         <url-pattern>/VisitCounterServlet</url-pattern>
     </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>StoreServlet</servlet-name>
+        <url-pattern>/StoreServlet</url-pattern>
+    </servlet-mapping>
     <session-config>
         <session-timeout>
             30
         </session-timeout>
     </session-config>
-    
     <welcome-file-list>
         <welcome-file>index.jsp</welcome-file>
     </welcome-file-list>
-    
     <!-- For the custom error pages -->
-    
     <error-page>
         <error-code>400</error-code>
         <location>/error.jsp</location>
@@ -101,5 +99,4 @@
         <error-code>500</error-code>
         <location>/error.jsp</location>
     </error-page>
-        
 </web-app>

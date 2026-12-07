@@ -33,6 +33,9 @@ public class VisitCounterServlet extends HttpServlet {
             throws ServletException, IOException {
         ServletContext context = getServletContext();
         Integer visitCounter = (Integer) context.getAttribute("visitCounter");
+        HttpSession session = request.getSession(false);
+        
+       
         
         if(visitCounter == null){
             visitCounter = 0;

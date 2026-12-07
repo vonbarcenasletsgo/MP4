@@ -28,6 +28,11 @@
         <section id="backgroundBox">
             <h2>Hello guest!</h2>
             
+            <div>
+                <h2>Items:</h2>
+                
+            </div>
+            
             <!-- back to home page -->
             <button type="button" id="btn" onclick="window.location.href = 'LogoutServlet'">Sign Out</button>
         </section>
