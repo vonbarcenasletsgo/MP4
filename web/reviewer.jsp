@@ -35,7 +35,7 @@
     </head>
     <body>
         <section id="backgroundBox" class="table-box">
-            <h2>Reviewer user!</h2>
+            <h2>Hello reviewer!</h2>
 
             <form action="MovieServlet" method="GET">
                 <select name="genre">

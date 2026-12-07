@@ -49,9 +49,9 @@ public class MovieServlet extends HttpServlet {
 
         String action = request.getParameter("action");
         if ("rate".equals(action)) {
-            if ("user".equals(role)) {
+            if ("reviewer".equals(role)) {
                 String title = request.getParameter("movieTitle");
-                String ratingParam = request.getParameter("userRating");
+                String ratingParam = request.getParameter("reviewerRating");
                 if (title != null && !title.isEmpty() && ratingParam != null && !ratingParam.isEmpty()) {
                     double userRating = Double.parseDouble(ratingParam);
                     catalog.applyUserRating(title, userRating);
