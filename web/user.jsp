@@ -33,7 +33,7 @@
         <title>User Page</title>
     </head>
     <body>
-        <section id="backgroundBox">
+        <section id="backgroundBox" class="table-box">
             <h2>Hello user!</h2>
 
             <form action="MovieServlet" method="GET">
@@ -47,31 +47,46 @@
                 <button type="submit" id="btn">Filter</button>
             </form>
 
-            <div>
-                <h2>Movies:</h2>
-                <%
-                    if (movies != null) {
-                        for (int i = 0; i < movies.length; i++) {
-                            Movie m = movies[i];
-                %>
-                <div>
-                    <p>
-                        <strong><%= m.getTitle() %></strong> (<%= m.getReleaseYear() %>)<br>
-                        Genre: <%= m.getGenre() %> | Theme: <%= m.getTheme() %> | Rating: <%= m.getOwnRating() %>
-                    </p>
-                    <form action="MovieServlet" method="POST">
-                        <input type="hidden" name="action" value="rate">
-                        <input type="hidden" name="movieTitle" value="<%= m.getTitle() %>">
-                        <input type="number" name="userRating" step="0.1" min="1.0" max="10.0" placeholder="Your rating" required>
-                        <button type="submit">Rate</button>
-                    </form>
-                </div>
-                <hr>
-                <%
+            <h2>Movies:</h2>
+            <%-- table creation for da user --%>
+            <table class="movie-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Year</th>
+                        <th>Genre</th>
+                        <th>Theme</th>
+                        <th>Rating</th>
+                        <th>Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <%
+                        if (movies != null) {
+                            for (int i = 0; i < movies.length; i++) {
+                                Movie m = movies[i];
+                    %>
+                    <tr>
+                        <td><strong><%= m.getTitle()%></strong></td>
+                        <td><%= m.getReleaseYear()%></td>
+                        <td><%= m.getGenre()%></td>
+                        <td><%= m.getTheme()%></td>
+                        <td><%= m.getOwnRating()%></td>
+                        <td>
+                            <form class="rate-form" action="MovieServlet" method="POST">
+                                <input type="hidden" name="action" value="rate">
+                                <input type="hidden" name="movieTitle" value="<%= m.getTitle()%>">
+                                <input class="rate-input" type="number" name="userRating" step="0.1" min="1.0" max="10.0" placeholder="1.0-10.0" required>
+                                <button class="rate-btn" type="submit">Rate</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <%
+                            }
                         }
-                    }
-                %>
-            </div>
+                    %>
+                </tbody>
+            </table>
 
             <!-- back to home page -->
             <button type="button" id="btn" onclick="window.location.href = 'LogoutServlet'">Sign Out</button>

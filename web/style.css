@@ -187,6 +187,63 @@ body{
     white-space: nowrap;
 }
 
+/*for the movie reccomendations page ui */
+
+#backgroundBox.table-box {
+    max-width: 780px;
+    width: 100%;
+}
+
+.movie-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    margin-bottom: 18px;
+    font-size: 0.92rem;
+    text-align: left;
+}
+
+.movie-table th,
+.movie-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: middle;
+}
+
+.movie-table th {
+    background: #0f243e;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.rate-form {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.rate-input {
+    width: 85px;
+    padding: 6px 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.88rem;
+}
+
+.rate-btn {
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: #3b82f6;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 0.88rem;
+}
+
+.rate-btn:hover {
+    background: #2563eb;
+}
+
 
 /*smaller screens*/
 

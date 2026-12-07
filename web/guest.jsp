@@ -16,7 +16,7 @@
         response.sendRedirect("index.jsp");
         return;
     }
-    
+
     //get all the movies in the movie catalog file
     Movie[] movies = (Movie[]) request.getAttribute("movies");
     if (movies == null) {
@@ -34,47 +34,54 @@
         <title>Guest Page</title>
     </head>
     <body>
-        <section id="backgroundBox">
-            <section id="backgroundBox">
-                <h2>Hello user!</h2>
+        <section id="backgroundBox" class="table-box">
+            <h2>Hello guest!</h2>
 
-                <form action="MovieServlet" method="GET">
-                    <select name="genre">
-                        <option value="All">All Genres</option>
-                        <option value="Action">Action</option>
-                        <option value="Biography">Biography</option>
-                        <option value="Animation">Animation</option>
-                        <option value="Drama">Drama</option>
-                    </select>
-                    <button type="submit" id="btn">Filter</button>
-                </form>
+            <form action="MovieServlet" method="GET">
+                <select name="genre">
+                    <option value="All">All Genres</option>
+                    <option value="Action">Action</option>
+                    <option value="Biography">Biography</option>
+                    <option value="Animation">Animation</option>
+                    <option value="Drama">Drama</option>
+                </select>
+                <button type="submit" id="btn">Filter</button>
+            </form>
 
-                <div>
-                    <h2>Movies:</h2>
+            <h2>Movies:</h2>
+            <%-- table creation for the guest page--%>
+            <table class="movie-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Year</th>
+                        <th>Genre</th>
+                        <th>Theme</th>
+                        <th>Rating</th>
+                    </tr>
+                </thead>
+                <tbody>
                     <%
-                        for (int i = 0; i < movies.length; i++) {
-                            Movie m = movies[i];
+                        if (movies != null) {
+                            for (int i = 0; i < movies.length; i++) {
+                                Movie m = movies[i];
                     %>
-                    <div>
-                        <p>
-                            <strong><%= m.getTitle()%></strong> (<%= m.getReleaseYear()%>)<br>
-                            Genre: <%= m.getGenre()%> | Theme: <%= m.getTheme()%> | Rating: <%= m.getOwnRating()%>
-                        </p>
-                        <form action="MovieServlet" method="POST">
-                            <input type="hidden" name="action" value="rate">
-                            <input type="hidden" name="movieTitle" value="<%= m.getTitle()%>">
-                            <input type="number" name="userRating" step="0.1" min="1.0" max="10.0" placeholder="Your rating" required>
-                            <button type="submit">Rate</button>
-                        </form>
-                    </div>
-                    <hr>
+                    <tr>
+                        <td><strong><%= m.getTitle()%></strong></td>
+                        <td><%= m.getReleaseYear()%></td>
+                        <td><%= m.getGenre()%></td>
+                        <td><%= m.getTheme()%></td>
+                        <td><%= m.getOwnRating()%></td>
+                    </tr>
                     <%
+                            }
                         }
                     %>
-                </div>
+                </tbody>
+            </table>
 
-                <!-- back to home page -->
-                <button type="button" id="btn" onclick="window.location.href = 'LogoutServlet'">Sign Out</button>
-            </section>
+            <!-- back to home page -->
+            <button type="button" id="btn" onclick="window.location.href = 'LogoutServlet'">Sign Out</button>
+        </section>
     </body>
 </html>
