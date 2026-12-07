@@ -192,6 +192,39 @@ body{
 #backgroundBox.table-box {
     max-width: 780px;
     width: 100%;
+    padding-bottom: 34px;
+}
+
+#backgroundBox.table-box .filter-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 14px auto 22px;
+    flex-wrap: wrap;
+}
+
+#backgroundBox.table-box .filter-form #btn {
+    width: auto;
+    min-width: 110px;
+    margin: 0;
+    padding: 9px 20px;
+    border-radius: 10px;
+}
+
+#backgroundBox.table-box .movies-heading {
+    margin: 0 0 12px;
+    font-size: 1.25rem;
+    text-align: left;
+}
+
+#backgroundBox.table-box form[action="MovieServlet"] #btn {
+    width: auto;
+    min-width: 95px;
+    max-width: 140px;
+    margin: 0;
+    padding: 9px 18px;
+    border-radius: 10px;
 }
 
 .movie-table {
@@ -244,15 +277,14 @@ body{
     background: #2563eb;
 }
 
-
-/*smaller screens*/
+/*responsive design for smaller screens*/
 
 @media (max-width: 768px){
     body{
         padding-top: 6rem;
         padding-bottom: 7rem;
-        padding-left: 0.75rem;
-        padding-right: 0.75rem;
+        padding-left: 3vw;
+        padding-right: 3vw;
     }
 
     #header{
@@ -273,71 +305,99 @@ body{
     }
 
     #backgroundBox{
-        max-width: 340px;
-        padding:24px;
+        max-width: min(520px, 92vw);   
+        padding: 32px;
+    }
+
+    #backgroundBox.table-box {
+        max-width: 95vw;
+        padding: 20px 16px;
+    }
+    
+    #backgroundBox.table-box .filter-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 14px auto 22px;
+    flex-wrap: wrap;
+}
+
+    #backgroundBox.table-box .filter-form #btn {
+        width: auto;
+        min-width: 95px;
+        max-width: 140px;
+        margin: 0;
+        padding: 9px 18px;
+        border-radius: 10px;
     }
 }
 
-@media (max-width: 480px){
-    body{
-        padding-top: 6rem;
-        padding-bottom: 8rem;
-        padding-left: 0.5rem;
-        padding-right: 0.5rem;
-    }
-
-    #header{
-        padding: 0.75rem 0.6rem;
-    }
-
+@media (max-width: 480px) {
+    
     .header-title{
-        font-size: 0.95rem;
+        font-size: 0.8rem;
+    }
+    
+    #backgroundBox,
+    #backgroundBox.table-box {
+        overflow-x: visible;
+        max-width: 96vw;
+        padding: 16px 10px;
     }
 
-    .header-sub{
+    .movie-table {
+        table-layout: fixed;
+        width: 100%;
         font-size: 0.72rem;
     }
 
-    #footer{
-        flex-wrap: wrap;
-        justify-content: center;
-        padding: 0.65rem 0.75rem;
-        font-size: 0.75rem;
+    .movie-table th,
+    .movie-table td {
+        padding: 6px 4px;
+        word-wrap: break-word;
+        overflow-wrap: anywhere;
     }
 
-    #backgroundBox {
-        max-width: 100%;
-        padding: 20px 16px;
-        border-radius: 10px;
+    .rate-form {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
     }
 
-    #backgroundBox h2 {
-        font-size: 1.25rem;
-    }
-
-    #backgroundBox input[type="text"],
-    #backgroundBox input[type="password"],
-    #backgroundBox select {
-        font-size: 14px;
-        padding: 9px 12px;
-        margin-top: 8px;
-        margin-bottom: 8px;
-    }
-
-    #btn {
+    .rate-input {
         width: 100%;
-        font-size: 14px;
-        padding: 11px;
+        min-width: 0;
+        box-sizing: border-box;
+        padding: 4px;
+        font-size: 0.72rem;
+    }
+
+    .rate-btn {
+        width: 100%;
+        padding: 4px 6px;
+        font-size: 0.72rem;
+    }
+    
+    .footer-visits {
+        order: 2;
+        flex-shrink: 0;
+        padding: 0.35rem 0.85rem;
+        font-size: 0.5rem;
+    }
+    
+    .footer-date{
+        font-size: 0.7rem;
     }
 }
 
 @media (max-width: 360px){
     .header-title{
-        font-size: 0.9rem;
+        font-size: 0.7rem;
     }
-    
+
     #backgroundBox {
-        max-width: 1.3rem;
+        max-width: 95vw; 
         padding: 20px 16px;
         border-radius: 10px;
     }
@@ -346,7 +406,16 @@ body{
         font-size: 0.65rem;
     }
 
-    #footer{
-        font-size: 0.68rem;
+    .footer-date{
+        font-size: 0.7rem;
+    }
+    
+    .footer
+    
+    .footer-visits {
+        order: 2;
+        flex-shrink: 0;
+        padding: 0.35rem 0.85rem;
+        font-size: 0.8rem;
     }
 }

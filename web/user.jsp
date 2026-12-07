@@ -30,6 +30,7 @@
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>User Page</title>
     </head>
     <body>
@@ -46,7 +47,7 @@
                 </select>
                 <button type="submit" id="btn">Filter</button>
             </form>
-
+            </br>
             <h2>Movies:</h2>
             <%-- table creation for da user --%>
             <table class="movie-table">
