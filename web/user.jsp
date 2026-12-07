@@ -1,6 +1,6 @@
 <%-- 
-    Document   : admin
-    Created on : 11 28, 26, 10:39:33 PM
+    Document   : guest
+    Created on : 11 28, 26, 10:39:44 PM
     Author     : Vaughn
 --%>
 
@@ -31,7 +31,7 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>User Page</title>
+        <title>Guest Page</title>
     </head>
     <body>
         <section id="backgroundBox" class="table-box">
@@ -49,7 +49,7 @@
             </form>
             </br>
             <h2>Movies:</h2>
-            <%-- table creation for da user --%>
+            <%-- table creation for the guest page--%>
             <table class="movie-table">
                 <thead>
                     <tr>
@@ -58,7 +58,6 @@
                         <th>Genre</th>
                         <th>Theme</th>
                         <th>Rating</th>
-                        <th>Rate</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -73,14 +72,6 @@
                         <td><%= m.getGenre()%></td>
                         <td><%= m.getTheme()%></td>
                         <td><%= m.getOwnRating()%></td>
-                        <td>
-                            <form class="rate-form" action="MovieServlet" method="POST">
-                                <input type="hidden" name="action" value="rate">
-                                <input type="hidden" name="movieTitle" value="<%= m.getTitle()%>">
-                                <input class="rate-input" type="number" name="userRating" step="0.1" min="1.0" max="10.0" placeholder="1.0-10.0" required>
-                                <button class="rate-btn" type="submit">Rate</button>
-                            </form>
-                        </td>
                     </tr>
                     <%
                             }
@@ -92,6 +83,5 @@
             <!-- back to home page -->
             <button type="button" id="btn" onclick="window.location.href = 'LogoutServlet'">Sign Out</button>
         </section>
-
     </body>
 </html>

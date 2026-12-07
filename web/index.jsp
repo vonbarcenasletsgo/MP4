@@ -2,13 +2,13 @@
     Document   : newindex
     Created on : 11 28, 26, 10:24:47 PM
     Author     : Vaughn
-    Purpose    : Online Shopping Cart (User: Can add to cart | Guest: Only viewing)
+    Purpose    : movie recommendation website reviewer can review, user can only view
 --%>
 
 <%
     String role = (String) session.getAttribute("role");
 
-    if ("guest".equals(role) | "user".equals(role)) {
+    if ("user".equals(role) | "reviewer".equals(role)) {
         response.sendRedirect("MovieServlet");
     }
 %>
@@ -37,8 +37,8 @@
 
                 <select id="role" name="role" required>
                     <option value="" disabled selected>--Select Role--</option>
-                    <option value="guest">Guest</option>
                     <option value="user">User</option>
+                    <option value="reviewer">Reviewer</option>
                 </select>
 
                 <button type="submit" id="btn">Log-In</button>

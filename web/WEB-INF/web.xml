@@ -6,20 +6,20 @@
         <servlet-class>LoginServlet</servlet-class>
         <!-- user credentials -->
         <init-param>
+            <param-name>reviewerUserName</param-name>
+            <param-value>reviewer</param-value>
+        </init-param>
+        <init-param>
+            <param-name>reviewerPassword</param-name>
+            <param-value>password123</param-value>
+        </init-param>
+        <!-- guest credentials -->
+        <init-param>
             <param-name>userUserName</param-name>
             <param-value>user</param-value>
         </init-param>
         <init-param>
             <param-name>userPassword</param-name>
-            <param-value>password123</param-value>
-        </init-param>
-        <!-- guest credentials -->
-        <init-param>
-            <param-name>guestUserName</param-name>
-            <param-value>guest</param-value>
-        </init-param>
-        <init-param>
-            <param-name>guestPassword</param-name>
             <param-value>123password</param-value>
         </init-param>
     </servlet>
