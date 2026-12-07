@@ -12,7 +12,7 @@
 
     //verify login credentials
     if (session.getAttribute("username") == null || !"guest".equals(session.getAttribute("role"))) {
-        response.sendRedirect("index.jsp");
+        response.sendError(HttpServletResponse.SC_FORBIDDEN, "You do not have permission to access this page.");
         return;
     }
 

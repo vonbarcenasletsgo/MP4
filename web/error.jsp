@@ -23,6 +23,16 @@
             %>
                     <h3><%= loginError %></h3>
             <%
+                } else if (statusCode != null && statusCode.toString().equals("400")) {
+            %>
+                    <h3>400 - Bad Request</h3>
+                    <p>${requestScope['javax.servlet.error.message']}</p>
+            <%
+                } else if (statusCode != null && statusCode.toString().equals("403")) {
+            %>
+                    <h3>403 - Unauthorized Access</h3>
+                    <p>${requestScope['javax.servlet.error.message']}</p>
+            <%
                 } else if (statusCode != null && statusCode.toString().equals("404")) {
             %>
                     <h3>404 - Page Not Found</h3>

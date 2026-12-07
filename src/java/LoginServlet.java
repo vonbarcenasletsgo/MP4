@@ -85,16 +85,13 @@ public class LoginServlet extends HttpServlet {
         
         //validation of user input
         if (inputUsername.isEmpty() && inputPassword.isEmpty()) {
-            request.setAttribute("errorMessage", "NO USERNAME AND PASSWORD WAS INPUTTED");
-            request.getRequestDispatcher("error.jsp").forward(request, response);
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Username and password are required.");
             return;
         } else if (inputUsername.isEmpty()) {
-            request.setAttribute("errorMessage", "NO USERNAME WAS INPUTTED");
-            request.getRequestDispatcher("error.jsp").forward(request, response);
+           response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Username is required.");
             return;
         } else if (inputPassword.isEmpty()) {
-            request.setAttribute("errorMessage", "NO PASSWORD WAS INPUTTED");
-            request.getRequestDispatcher("error.jsp").forward(request, response);
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Password is required.");
             return;
         }
 
