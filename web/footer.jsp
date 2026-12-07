@@ -15,7 +15,7 @@
         <!-- <jsp:include page="/VisitCounterServlet" /> -->
         <footer id="footer">
             <span class="footer-mp">MP4</span>
-            <span class="footer-date">The date is: ${applicationScope.timeNow}</span>
+            <span class="footer-date">${applicationScope.timeNow}</span>
             <span class="footer-visits">Visits: ${applicationScope.visitCounter}</span>
         </footer>
     </body>

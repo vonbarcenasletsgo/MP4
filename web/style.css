@@ -410,12 +410,11 @@ body{
         font-size: 0.7rem;
     }
     
-    .footer
     
     .footer-visits {
         order: 2;
         flex-shrink: 0;
         padding: 0.35rem 0.85rem;
-        font-size: 0.8rem;
+        font-size: 0.85rem;
     }
 }
