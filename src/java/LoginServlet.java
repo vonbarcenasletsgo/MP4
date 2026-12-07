@@ -130,7 +130,7 @@ public class LoginServlet extends HttpServlet {
         visitCounter = visitCounter + 1;
         context.setAttribute("visitCounter", visitCounter);
         
-        response.sendRedirect(userType + ".jsp");
+        response.sendRedirect("MovieServlet");
     }
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">

@@ -28,9 +28,10 @@
         <servlet-name>VisitCounterServlet</servlet-name>
         <servlet-class>VisitCounterServlet</servlet-class>
     </servlet>
+    
     <servlet>
-        <servlet-name>StoreServlet</servlet-name>
-        <servlet-class>StoreServlet</servlet-class>
+        <servlet-name>MovieServlet</servlet-name>
+        <servlet-class>MovieServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>LoginServlet</servlet-name>
@@ -70,9 +71,10 @@
         <servlet-name>VisitCounterServlet</servlet-name>
         <url-pattern>/VisitCounterServlet</url-pattern>
     </servlet-mapping>
+    
     <servlet-mapping>
-        <servlet-name>StoreServlet</servlet-name>
-        <url-pattern>/StoreServlet</url-pattern>
+        <servlet-name>MovieServlet</servlet-name>
+        <url-pattern>/MovieServlet</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>
