@@ -2,6 +2,7 @@
     Document   : newindex
     Created on : 11 28, 26, 10:24:47 PM
     Author     : Vaughn
+    Purpose    : Online Shopping Cart (User: Can add to cart | Guest: Only viewing)
 --%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
@@ -28,8 +29,8 @@
 
                 <select id="role" name="role" required>
                     <option value="" disabled selected>--Select Role--</option>
-                    <option value="customer">Customer</option>
-                    <option value="staff">Staff</option>
+                    <option value="guest">Guest</option>
+                    <option value="user">User</option>
                 </select>
 
                 <button type="submit" id="btn">Log-In</button>

@@ -4,22 +4,22 @@
     <servlet>
         <servlet-name>LoginServlet</servlet-name>
         <servlet-class>LoginServlet</servlet-class>
-        <!-- admin credentials -->
+        <!-- user credentials -->
         <init-param>
-            <param-name>staffUserName</param-name>
-            <param-value>staff</param-value>
+            <param-name>userUserName</param-name>
+            <param-value>user</param-value>
         </init-param>
         <init-param>
-            <param-name>staffPassword</param-name>
+            <param-name>userPassword</param-name>
             <param-value>password123</param-value>
         </init-param>
         <!-- guest credentials -->
         <init-param>
-            <param-name>customerUserName</param-name>
-            <param-value>customer</param-value>
+            <param-name>guestUserName</param-name>
+            <param-value>guest</param-value>
         </init-param>
         <init-param>
-            <param-name>customerPassword</param-name>
+            <param-name>guestPassword</param-name>
             <param-value>123password</param-value>
         </init-param>
     </servlet>

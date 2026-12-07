@@ -280,6 +280,12 @@ body{
     .header-title{
         font-size: 0.85rem;
     }
+    
+    #backgroundBox {
+        max-width: 100%;
+        padding: 20px 16px;
+        border-radius: 10px;
+    }
 
     .header-sub{
         font-size: 0.65rem;

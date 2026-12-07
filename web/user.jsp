@@ -11,7 +11,7 @@
     response.setDateHeader("Expires", 0);
 
     //verify login credentials
-    if (session.getAttribute("username") == null || !"staff".equals(session.getAttribute("role"))) {
+    if (session.getAttribute("username") == null || !"user".equals(session.getAttribute("role"))) {
         response.sendRedirect("index.jsp");
         return;
     }
@@ -22,11 +22,11 @@
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>Staff Page</title>
+        <title>User Page</title>
     </head>
     <body>
         <section id="backgroundBox">
-            <h2>Hello staff!</h2>
+            <h2>Hello user!</h2>
             
             <!-- back to home page -->
             <button type="button" id="btn" onclick="window.location.href = 'LogoutServlet'">Sign Out</button>
