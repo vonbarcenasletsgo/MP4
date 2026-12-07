@@ -4,7 +4,6 @@
     Author     : Vaughn
 --%>
 
-
 <%
     //prevent access thru back-navigation
     response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");

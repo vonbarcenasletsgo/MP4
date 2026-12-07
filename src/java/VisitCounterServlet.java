@@ -31,6 +31,7 @@ public class VisitCounterServlet extends HttpServlet {
      */
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        /*
         ServletContext context = getServletContext();
         Integer visitCounter = (Integer) context.getAttribute("visitCounter");
         HttpSession session = request.getSession(false);
@@ -42,7 +43,7 @@ public class VisitCounterServlet extends HttpServlet {
             context.setAttribute("visitCounter", visitCounter);
         }
        
-        request.setAttribute("visitCounter", visitCounter);
+        request.setAttribute("visitCounter", visitCounter); */
     }
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">

@@ -5,6 +5,14 @@
     Purpose    : Online Shopping Cart (User: Can add to cart | Guest: Only viewing)
 --%>
 
+<%
+    String role = (String) session.getAttribute("role");
+
+    if ("guest".equals(role) | "user".equals(role)) {
+        response.sendRedirect("MovieServlet");
+    }
+%>
+
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>

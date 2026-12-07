@@ -123,12 +123,13 @@ public class LoginServlet extends HttpServlet {
         session.setAttribute("role", userType);
         
         //visit counter increment code
+        /*
         Integer visitCounter = (Integer) context.getAttribute("visitCounter");
         if (visitCounter == null) {
             visitCounter = 0;
         }
         visitCounter = visitCounter + 1;
-        context.setAttribute("visitCounter", visitCounter);
+        context.setAttribute("visitCounter", visitCounter);*/
         
         response.sendRedirect("MovieServlet");
     }

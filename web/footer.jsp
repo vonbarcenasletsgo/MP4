@@ -12,7 +12,7 @@
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
-        <jsp:include page="/VisitCounterServlet" />
+        <!-- <jsp:include page="/VisitCounterServlet" /> -->
         <footer id="footer">
             <span class="footer-mp">MP4</span>
             <span class="footer-date">The date is: ${applicationScope.timeNow}</span>
