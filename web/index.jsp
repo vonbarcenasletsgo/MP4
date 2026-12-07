@@ -19,11 +19,11 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>Machine Problem 4</title>
-        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="/MP4/style.css">
     </head>
     <body>
         <section id="backgroundBox">
-            <form action="LoginServlet" method="POST">
+            <form action="/MP4/LoginServlet" method="POST">
                 <h2>Login</h2>
                 
                 <input type="text" id="userName" name="userName" placeholder="Name">

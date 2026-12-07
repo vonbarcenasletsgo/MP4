@@ -66,8 +66,8 @@ public class MovieServlet extends HttpServlet {
         //forward to 
         if ("user".equals(role)) {
             request.getRequestDispatcher("user.jsp").forward(request, response);
-        } else if ("guest".equals(role)) {
-            request.getRequestDispatcher("guest.jsp").forward(request, response);
+        } else if ("reviewer".equals(role)) {
+            request.getRequestDispatcher("reviewer.jsp").forward(request, response);
         } else {
             response.sendRedirect("index.jsp");
         }
